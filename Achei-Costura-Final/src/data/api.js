@@ -180,14 +180,90 @@ export const getEmpresas = async () => {
 // 3. TODAS as funções continuam com 'export' para não dar erro.
 export const getEmpresas = () => { return DADOS_DAS_EMPRESAS; };
 
-export const getCostureiros = () => { return DADOS_DOS_COSTUREIROS; };
 
 // 4. A função getAllItems agora retorna APENAS os costureiros.
 export const getAllItems = () => { return DADOS_DOS_COSTUREIROS; };
 
 export const getEmpresaById = (id) => { return DADOS_DAS_EMPRESAS.find(e => e.id === parseInt(id)); };
 
-export const getCostureiroById = (id) => { return DADOS_DOS_COSTUREIROS.find(c => c.id === parseInt(id)); };
+
+
+export const getCostureiros = async () => {
+  try {
+    const response = await api.get('/couturiers');
+    return response.data; // array de CouturierDTO
+  } catch (error) {
+    console.error('Erro ao buscar costureiros:', error);
+    return []; // retorna array vazio em caso de erro
+  }
+};
+
+// Função para buscar costureiros em destaque (top rated)
+export const getCostureirosDestaque = async (limit = 5) => {
+  try {
+    const response = await api.get(`/couturiers/top-rated?limit=${limit}`);
+    return response.data;
+  } catch (error) {
+    console.error('Erro ao buscar destaques:', error);
+    return [];
+  }
+};
+
+// Função para buscar costureiro por ID
+export const getCostureiroById = async (id) => {
+  try {
+    const response = await api.get(`/couturiers/${id}`);
+    return response.data;
+  } catch (error) {
+    console.error('Erro ao buscar costureiro:', error);
+    return null;
+  }
+};
+
+export const unlockProfile = async (couturierId) => {
+  try {
+    const user = JSON.parse(localStorage.getItem('user'));
+    if (!user || user.role !== 'EMPRESA') {
+      throw new Error('Usuário não é empresa');
+    }
+    const response = await api.post(`/enterprises/${user.id}/coins/unlock`, {
+      couturierId: couturierId
+    });
+    return response.data; // 200 OK (vazio)
+  } catch (error) {
+    console.error('Erro ao desbloquear perfil:', error);
+    // Se a API retornar mensagem de erro, extrai
+    const message = error.response?.data?.message || error.message;
+    throw new Error(message);
+  }
+};
+
+// Buscar imagem de perfil por ID do usuário
+export const getUserProfileImageById = async (userId) => {
+  try {
+    const response = await api.get(`/images/profile/${userId}`, {
+      responseType: 'blob', // MUITO IMPORTANTE
+    });
+
+    // Converte blob para URL temporária
+    return URL.createObjectURL(response.data);
+  } catch (error) {
+    console.error('Erro ao buscar imagem de perfil:', error);
+    return null;
+  }
+};
+export const fetchUserBalance = async () => {
+    if (!user || user.role !== 'EMPRESA') return;
+    try {
+      const response = await api.get(`/enterprises/${user.id}/coins/balance`);
+      const newBalance = response.data; // supondo que retorna apenas o número
+      // Atualiza o contexto com o novo saldo
+      const updatedUser = { ...user, coins: newBalance };
+      updateUser(updatedUser);
+    } catch (error) {
+      console.error('Erro ao buscar saldo:', error);
+    }
+  };
 
 // --- DADOS ESTÁTICOS (MANTIDOS PARA NÃO QUEBRAR OUTRAS PÁGINAS) ---
 // Se você remover isso, páginas que importam { DADOS_DOS_COSTUREIROS } vão quebrar.
