@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useRef  } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import logo from '../../assets/logo.png'; 
-import coinsIcon from '../../assets/coins.png'; 
+import logo from '../../assets/logo.png';
+import coinsIcon from '../../assets/coins.png';
 import './style.css';
 import { List, X, Search, BoxArrowRight, PersonCircle } from 'react-bootstrap-icons';
 import { useAuth } from '../../context/AuthContext';
@@ -14,7 +14,7 @@ function Header() {
   const hasFetchedBalance = useRef(false); // controla se já buscou o saldo
 
 
-   useEffect(() => {
+  useEffect(() => {
     // Só busca se for empresa e ainda não tiver buscado
     if (user && user.role === 'EMPRESA' && !hasFetchedBalance.current) {
       hasFetchedBalance.current = true; // marca que já buscou
@@ -24,7 +24,7 @@ function Header() {
     if (!user) {
       hasFetchedBalance.current = false;
     }
-  }, [user, fetchUserBalance]); 
+  }, [user, fetchUserBalance]);
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -36,11 +36,11 @@ function Header() {
 
   const handleLogout = async () => {
     closeMenu();
-    await logout(); 
-    navigate('/');  
+    await logout();
+    navigate('/');
   };
-  
-  
+
+
 
   return (
     <header className="header">
@@ -55,16 +55,14 @@ function Header() {
 
         {/* BARRA DE PESQUISA (Some no mobile) */}
         <div className="search-bar-container">
-            <div className="search-input-wrapper">
-                <input 
-                    type="text" 
-                    placeholder="Buscar..." 
-                    className="search-input"
-                />
-                <button className="search-button">
-                    <Search size={16} />
-                </button>
-            </div>
+          <div className="search-input-wrapper">
+            <input
+              type="text"
+              placeholder="Buscar..."
+              className="search-input"
+            />
+            <i className="bi bi-search search-icon"></i>
+          </div>
         </div>
 
         {/* ÍCONE MENU MOBILE (Hambúrguer) */}
@@ -84,7 +82,7 @@ function Header() {
           <div className="nav-actions">
             {user ? (
               <div className="user-controls">
-                
+
                 <div className="coins-display">
                   <img src={coinsIcon} alt="AC" className="coin-icon" />
                   <span className="coin-text">{user.coins || 0} AC</span>
@@ -92,8 +90,8 @@ function Header() {
 
 
                 <Link to="/meu-perfil" className="profile-link" onClick={closeMenu}>
-                   <PersonCircle size={24} />
-                   <span className="link-text">Meu Perfil</span>
+                  <PersonCircle size={24} />
+                  <span className="link-text">Meu Perfil</span>
                 </Link>
 
                 <button onClick={handleLogout} className="btn-logout">

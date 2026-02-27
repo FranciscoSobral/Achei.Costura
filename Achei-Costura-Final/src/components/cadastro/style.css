@@ -1,48 +1,56 @@
-/* Estilos para o formulário de cadastro */
+/* Estilos globais para o formulário de cadastro */
 .cadastro-container {
-    max-width: 600px;
+    max-width: 100%;
     margin: 0 auto;
-    padding: 20px;
 }
 
-.cadastro-card {
-    background: white;
-    border-radius: 12px;
-    padding: 30px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-}
+/* Tabs de Navegação - Estilo Minimalista */
 .cadastro-tabs {
     display: flex;
-}
-.tab-button {
-    flex: 1; /* Faz os botões dividirem o espaço igualmente */
-    padding: 12px 10px;
-    font-size: 1rem;
-    font-weight: 900;
-    color: #666;
-    background-color: transparent;
-    border: none;
-    border-bottom: 3px solid transparent;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    margin-bottom: -2px; /* Alinha a borda de baixo com a borda do container */
+    margin-bottom: 24px;
+    border-bottom: 1px solid #edf2f7;
 }
 
+.tab-button {
+    flex: 1;
+    padding: 16px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #a0aec0;
+    background-color: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-bottom: -1px;
+}
+
+.tab-button.active {
+    color: var(--cor-principal); /* Verde #006D5B */
+    border-bottom: 2px solid var(--cor-principal);
+}
+
+.tab-button:hover:not(.active) {
+    color: #718096;
+    background-color: rgba(0, 109, 91, 0.02);
+}
+
+/* Indicador de Progresso - Estilo Moderno */
 .form-progress {
     display: flex;
     justify-content: space-between;
-    margin: 30px 0;
+    margin: 40px 0;
     position: relative;
 }
 
 .form-progress::before {
     content: '';
     position: absolute;
-    top: 15px;
+    top: 18px;
     left: 0;
     right: 0;
     height: 2px;
-    background: #e0e0e0;
+    background: #edf2f7;
     z-index: 1;
 }
 
@@ -56,237 +64,192 @@
 }
 
 .progress-step span {
-    width: 30px;
-    height: 30px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
-    background: #e0e0e0;
-    color: #666;
+    background: #fff;
+    border: 2px solid #edf2f7;
+    color: #a0aec0;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: bold;
-    margin-bottom: 5px;
-    transition: all 0.3s;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 10px;
+    transition: all 0.4s ease;
 }
 
 .progress-step.active span {
-    background: #4a90e2;
+    background: #006D5B;
+    border-color: #006D5B;
     color: white;
+    box-shadow: 0 4px 12px rgba(0, 109, 91, 0.2);
+    transform: scale(1.1);
 }
 
 .progress-step p {
-    font-size: 12px;
-    color: #666;
+    font-size: 11px;
+    color: #718096;
     text-align: center;
     margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 500;
 }
 
 .progress-step.active p {
-    color: #4a90e2;
-    font-weight: 600;
+    color: #006D5B;
+    font-weight: 700;
 }
 
+/* Estilização de Inputs, Selects e Textareas */
+input[type="text"], 
+input[type="email"], 
+input[type="password"],
+input[type="tel"],
+input[type="number"],
+select, 
+textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.2s;
+    background: #fafafa;
+    color: #006D5B;
+    margin-bottom: 5px;
+}
+
+input:focus, 
+select:focus, 
+textarea:focus {
+    outline: none;
+    border-color: #006D5B;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(0, 109, 91, 0.1); 
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #4a5568;
+}
+
+/* Botões de Navegação com Feedback Visual */
 .form-navigation {
     display: flex;
-    gap: 15px;
-    margin-top: 30px;
+    gap: 16px;
+    margin-top: 40px;
 }
 
 .btn-voltar {
-    padding: 12px 24px;
-    background: #f5f5f5;
+    padding: 14px 24px;
+    background: #f8f9fa;
     color: #666;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    font-size: 15px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s;
+    transition: all 0.2s;
     flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .btn-voltar:hover:not(:disabled) {
-    background: #e0e0e0;
+    background: #edf2f7;
+    color: #333;
 }
 
 .btn-avancar {
-    padding: 12px 24px;
-    background: #4a90e2;
+    padding: 14px 24px;
+    background: var(--cor-principal);
     color: white;
     border: none;
-    border-radius: 8px;
-    font-size: 16px;
+    border-radius: 12px;
+    font-size: 15px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     flex: 2;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 14px rgba(0, 109, 91, 0.2);
 }
 
 .btn-avancar:hover:not(:disabled) {
-    background: #357abd;
+    background: #005a4b; 
     transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 109, 91, 0.3);
 }
 
 .btn-avancar:disabled {
-    opacity: 0.6;
+    background-color: #cbd5e0;
+    box-shadow: none;
     cursor: not-allowed;
+    opacity: 0.7;
 }
 
-/* Seções do formulário */
+/* Seções Internas */
 .form-section {
-    margin: 20px 0;
-    padding: 15px;
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
-    background: #f9f9f9;
+    margin: 24px 0;
+    padding: 24px;
+    border: 1px solid #edf2f7;
+    border-radius: 16px;
+    background: #ffffff;
 }
 
 .form-section h3 {
     margin-top: 0;
-    margin-bottom: 15px;
-    color: #555;
-    font-size: 16px;
+    margin-bottom: 20px;
+    color: #2d3748;
+    font-size: 17px;
+    font-weight: 700;
 }
 
-/* Upload de imagem */
-.profile-image-upload {
-    text-align: center;
-}
-
-.upload-area {
-    border: 2px dashed #ccc;
-    border-radius: 8px;
-    padding: 20px;
-    text-align: center;
-    cursor: pointer;
-    transition: border-color 0.3s;
-}
-
-.upload-area:hover {
-    border-color: #4a90e2;
-}
-
-.upload-label {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    cursor: pointer;
-}
-
-.upload-icon {
-    font-size: 40px;
-    margin-bottom: 10px;
-}
-
-.upload-area small {
-    color: #666;
-    margin-top: 5px;
-    font-size: 12px;
-}
-
-.file-input {
-    display: none;
-}
-
-.image-preview {
-    position: relative;
-    width: 120px;
-    height: 120px;
-    margin: 0 auto;
-}
-
-.image-preview img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 3px solid #4a90e2;
-}
-
-.remove-image-btn {
-    position: absolute;
-    top: -10px;
-    right: -10px;
-    background: #ff4444;
-    color: white;
-    border: none;
-    border-radius: 50%;
-    width: 25px;
-    height: 25px;
-    cursor: pointer;
-    font-size: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Checkboxes */
-.checkbox-group {
-    margin: 15px 0;
-}
-
+/* Checkboxes e Links */
 .checkbox-label {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     cursor: pointer;
     font-size: 14px;
+    color: #4a5568;
 }
 
 .checkbox-label input {
-    width: auto;
-    margin-right: 10px;
-    cursor: pointer;
+    margin-top: 3px;
+    margin-right: 12px;
+    accent-color: var(--cor-principal);
 }
 
 .checkbox-label a {
-    color: #4a90e2;
+    color: var(--cor-principal);
     text-decoration: none;
-    margin: 0 5px;
+    font-weight: 600;
 }
 
 .checkbox-label a:hover {
     text-decoration: underline;
 }
 
-/* Dicas e erros */
-.hint-text {
-    display: block;
-    margin-top: 5px;
-    color: #666;
-    font-size: 12px;
-}
-
-.error-input {
-    border-color: #dc3545 !important;
-}
-
-.error-text {
-    color: #dc3545;
-    font-size: 12px;
-    margin-top: 5px;
-    display: block;
-}
-
 /* Responsividade */
 @media (max-width: 768px) {
-    .cadastro-container {
-        padding: 10px;
-    }
-    
-    .cadastro-card {
-        padding: 20px;
-    }
-    
     .form-navigation {
-        flex-direction: column;
+        flex-direction: column-reverse;
     }
     
     .btn-voltar,
     .btn-avancar {
         width: 100%;
+        height: 52px;
     }
     
     .progress-step p {
-        font-size: 10px;
+        display: none; 
     }
 }
