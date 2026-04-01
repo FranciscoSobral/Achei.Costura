@@ -1,8 +1,20 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import './style.css';
+import { Link } from 'react-router';
+import './AnuncioCarrossel.css';
 
-function AnuncioCarrossel({ items = [] }) {
+interface CarrosselItem {
+  id: string | number;
+  nome: string;
+  tipo: string;
+  categoria: string;
+  imageUrl: string;
+}
+
+interface AnuncioCarrosselProps {
+  items: CarrosselItem[];
+}
+
+function AnuncioCarrossel({ items = [] }: AnuncioCarrosselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const goToNext = () => {
@@ -41,7 +53,9 @@ function AnuncioCarrossel({ items = [] }) {
         <img src={currentItem.imageUrl} alt={currentItem.nome} className="carrossel-imagem-novo" />
         <div className="carrossel-info-novo">
           <p className="carrossel-nome-novo">{currentItem.nome}</p>
-          <p className="carrossel-categoria-novo">{currentItem.tipo.charAt(0).toUpperCase() + currentItem.tipo.slice(1)} • {currentItem.categoria}</p>
+          <p className="carrossel-categoria-novo">
+            {currentItem.tipo.charAt(0).toUpperCase() + currentItem.tipo.slice(1)} • {currentItem.categoria}
+          </p>
         </div>
       </Link>
       

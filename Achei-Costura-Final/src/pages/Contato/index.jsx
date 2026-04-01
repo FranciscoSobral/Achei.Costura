@@ -21,11 +21,11 @@ const ContatoPage = () => {
     mensagem: ''
   });
 
-  const handleChange = (e) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     alert('Mensagem enviada com sucesso! (Simulação)');
     setFormData({ nome: '', email: '', assunto: 'Duvida', mensagem: '' });
@@ -116,7 +116,7 @@ const ContatoPage = () => {
             <label>Mensagem</label>
             <textarea 
               name="mensagem" 
-              rows="4" 
+              rows={4} 
               value={formData.mensagem} 
               onChange={handleChange} 
               placeholder="Escreva sua mensagem aqui..." 

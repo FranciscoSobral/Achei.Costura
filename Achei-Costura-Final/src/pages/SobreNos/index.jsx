@@ -1,8 +1,7 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { FaHandshake, FaUsers, FaLightbulb, FaRocket } from 'react-icons/fa';
 // AQUI: Importamos o SpeechButton2 (o verde) em vez do original
-import SpeechButton from '../../components/SpeechButton2'; 
 import './style.css';
 
 const SobreNosPage = () => {
@@ -22,10 +21,11 @@ const SobreNosPage = () => {
       <section className="sobre-hero">
         <div className="hero-content">
           
-          {/* BOTÃO DE ÁUDIO (Agora usa o estilo Verde/Branco do SpeechButton2) */}
+          {/* BOTÃO DE ÁUDIO (Agora usa o estilo Verde/Branco do SpeechButton2) 
           <div className="audio-wrapper">
              <SpeechButton textToSpeak={textoNarracao} />
           </div>
+          */}
 
           <h1>Conectando quem costura a quem precisa</h1>
           <p>

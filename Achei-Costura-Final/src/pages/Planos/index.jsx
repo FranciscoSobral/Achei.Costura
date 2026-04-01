@@ -1,8 +1,8 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom'; // Importante para o redirecionamento
+import { useNavigate } from 'react-router'; // Importante para o redirecionamento
 import { FaCheck, FaStar, FaCoins } from 'react-icons/fa'; 
 import SpeechButton from '../../components/SpeechButton';
-import coinsImg from '../../assets/coins.png'; 
+import coinImg from '../../../assets/coins.png'; // Imagem de moeda personalizada
 import './style.css';
 
 const PlanosPage = () => {
@@ -18,7 +18,7 @@ const PlanosPage = () => {
 
   // --- FUNÇÃO DE NAVEGAÇÃO CORRIGIDA ---
   // Agora aponta para '/pagamento' (singular), igual ao seu AppRoutes
-  const handleComprar = (nome, preco, tipo, dias = null) => {
+  const handleComprar = (nome: string, preco: string, tipo: string, dias: number | null = null) => {
     navigate('/pagamento', { 
       state: { 
         nome: nome, 
@@ -132,7 +132,7 @@ const PlanosPage = () => {
           <div className="plano-nome">AC COINS</div>
           
           <div className="img-coins-wrapper">
-            <img src={coinsImg} alt="Moedas" />
+            <img src={coinImg} alt="Moedas" />
           </div>
 
           <p className="plano-desc">Pague apenas pelo que usar.</p>
@@ -155,7 +155,7 @@ const PlanosPage = () => {
         <div className="plano-card">
           <div className="badge-recomendado" style={{ backgroundColor: '#e74c3c' }}>🚀 Destaque Extra</div>
           <div className="card-top-actions">
-             <SpeechButton textToSpeak={textoCarrossel} />
+             {/* 6. CARROSSEL (DESTAQUE) <SpeechButton textToSpeak={textoCarrossel} /> */}
           </div>
           <div className="plano-nome">Seu Anuncio</div>
           <p className="plano-desc">Sua marca no topo da Home.</p>
