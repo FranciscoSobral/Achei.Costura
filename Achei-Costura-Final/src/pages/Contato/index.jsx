@@ -21,11 +21,10 @@ const ContatoPage = () => {
     mensagem: ''
   });
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+  const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     alert('Mensagem enviada com sucesso! (Simulação)');
     setFormData({ nome: '', email: '', assunto: 'Duvida', mensagem: '' });
@@ -33,18 +32,18 @@ const ContatoPage = () => {
 
   return (
     <div className="contato-container">
-      
+
       {/* Cabeçalho Simples com Áudio */}
       <div className="contato-header">
         <h1>Fale Conosco</h1>
         <div style={{ display: 'flex', justifyContent: 'center', margin: '10px 0' }}>
-           <SpeechButton textToSpeak={textoContato} />
+          <SpeechButton textToSpeak={textoContato} />
         </div>
         <p>Tem alguma dúvida ou sugestão? Estamos aqui para ajudar.</p>
       </div>
 
       <div className="contato-content">
-        
+
         {/* Lado Esquerdo: Informações */}
         <div className="info-box">
           <h3>Informações de Contato</h3>
@@ -56,12 +55,12 @@ const ContatoPage = () => {
             <FaPhoneAlt className="icon" />
             <span>(81) 99999-9999</span>
           </div>
-          
+
           <div className="info-item">
             <FaEnvelope className="icon" />
             <span>contato@acheicostura.com.br</span>
           </div>
-          
+
           <div className="info-item">
             <FaMapMarkerAlt className="icon" />
             <span>Caruaru, Pernambuco - PE</span>
@@ -80,25 +79,25 @@ const ContatoPage = () => {
         <form className="contact-form" onSubmit={handleSubmit}>
           <div className="form-group">
             <label>Seu Nome</label>
-            <input 
-              type="text" 
-              name="nome" 
-              value={formData.nome} 
-              onChange={handleChange} 
-              placeholder="Ex: João da Silva" 
-              required 
+            <input
+              type="text"
+              name="nome"
+              value={formData.nome}
+              onChange={handleChange}
+              placeholder="Ex: João da Silva"
+              required
             />
           </div>
 
           <div className="form-group">
             <label>E-mail</label>
-            <input 
-              type="email" 
-              name="email" 
-              value={formData.email} 
-              onChange={handleChange} 
-              placeholder="Ex: joao@email.com" 
-              required 
+            <input
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              placeholder="Ex: joao@email.com"
+              required
             />
           </div>
 
@@ -114,13 +113,13 @@ const ContatoPage = () => {
 
           <div className="form-group">
             <label>Mensagem</label>
-            <textarea 
-              name="mensagem" 
-              rows={4} 
-              value={formData.mensagem} 
-              onChange={handleChange} 
-              placeholder="Escreva sua mensagem aqui..." 
-              required 
+            <textarea
+              name="mensagem"
+              rows={4}
+              value={formData.mensagem}
+              onChange={handleChange}
+              placeholder="Escreva sua mensagem aqui..."
+              required
             ></textarea>
           </div>
 

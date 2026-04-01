@@ -1,6 +1,6 @@
 // src/pages/CadastroPage/index.jsx
 import React from 'react';
-import { CadastroProvider, useCadastro } from '../../context/CadastroContext';
+import { CadastroProvider, useCadastro } from "../../context/CadastroContext";
 import Step1CriarConta from '../../components/cadastro/Step1CriarConta';
 import Step2InformacoesBasicas from '../../components/cadastro/Step2InformacoesBasicas';
 import Step3PerfilProfissional from '../../components/cadastro/Step3PerfilProfissional';

@@ -2,7 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router'; // Importante para o redirecionamento
 import { FaCheck, FaStar, FaCoins } from 'react-icons/fa'; 
 import SpeechButton from '../../components/SpeechButton';
-import coinImg from '../../../assets/coins.png'; // Imagem de moeda personalizada
+import coinImg from "../../assets/coins.png"; // Imagem de moeda personalizada
 import './style.css';
 
 const PlanosPage = () => {
@@ -18,7 +18,7 @@ const PlanosPage = () => {
 
   // --- FUNÇÃO DE NAVEGAÇÃO CORRIGIDA ---
   // Agora aponta para '/pagamento' (singular), igual ao seu AppRoutes
-  const handleComprar = (nome: string, preco: string, tipo: string, dias: number | null = null) => {
+  const handleComprar = (nome, preco, tipo, dias = null) => {
     navigate('/pagamento', { 
       state: { 
         nome: nome, 
